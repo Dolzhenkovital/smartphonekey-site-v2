@@ -36,7 +36,7 @@ nav a:after,footer a:not(.brand):after,.links a:after,.eyebrow a:after{content:'
 .cta:hover,.contact:hover,.switch button[aria-pressed=true]{background:#097366;color:white}
 .burger{display:none}
 /* The masked foreground keeps the reader in front of the wordmark. */
-.hero{height:100svh;min-height:605px;position:relative;isolation:isolate;overflow:hidden;background:#826751;color:var(--paper)}
+.hero{height:100svh;min-height:605px;position:relative;isolation:isolate;overflow:hidden;overflow:clip;background:#826751;color:var(--paper)}
 .scene,.shade{position:absolute;inset:0}
 .wall,.device{width:max(100%,148svh,900px);height:85%;left:50%;transform:translateX(-50%);position:absolute;top:15%}
 .wall,.wall:before,.wall:after{background:var(--bg) center/100% 100% no-repeat}
