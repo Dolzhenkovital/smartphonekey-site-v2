@@ -110,8 +110,14 @@ output{font-size:clamp(1.75rem,2.9vw,4rem);letter-spacing:-.045em}
 dialog{position:fixed;border:none;width:min(92vw,1200px);padding:0;background:#101010;color:white;overflow:visible}
 dialog::backdrop{background:#100d0af0}dialog video{width:100%;max-height:80svh;display:block}
 dialog button{position:absolute;right:0;bottom:100%;padding:12px}dialog svg{display:block}html:has(dialog[open]){overflow:hidden}
-@media(min-aspect-ratio:19/10){
-.hero{min-height:53vw}.wall,.device{width:100%}.word{height:11.5vw}.headline{bottom:9vw}}
+.wall.extension{display:none}
+@media(min-aspect-ratio:17/10) and (min-width:961px){
+  .wall,.device{width:max(1020px,169svh)}
+  .wall.extension{display:block}
+  .wall.left{transform:translateX(-149.94%) scaleX(-1)}
+  .wall.right{transform:translateX(49.94%) scaleX(-1)}
+  .word{height:min(11.5vw,24svh)}
+}
 @media(max-width:960px){
 :root{--g:4vw}
 .burger{width:32px;height:36px;display:grid;align-content:center;gap:6px;margin-left:20px}
@@ -182,6 +188,7 @@ h1{font-size:clamp(2.55rem,9vw,4rem)}
 .entrance figure:after{background:linear-gradient(160deg,#110a03a8,transparent 68%),linear-gradient(transparent 44%,#160b03dc)}
 .entrance h2{font-size:clamp(3.1rem,8vw,11rem);max-width:17ch}
 .entrance>div{align-self:flex-end;width:min(51ch,100%)}
+.entrance>div,.entrance h2{opacity:var(--reveal,1);transform:translateY(var(--rise,0))}
 .arrival{background:var(--paper)}
 @media(max-width:730px){
   .journeys .frame{flex-direction:column;justify-content:center;align-items:start;gap:32px}
@@ -221,6 +228,9 @@ h1{font-size:clamp(2.55rem,9vw,4rem)}
 .pointer i:before,.pointer i:after{content:"";left:50%;top:50%;width:36px;height:36px;background:none;border:1px solid #fffc;box-shadow:none}
 .pointer i:after{width:54px;height:54px;border-color:#fff5}
 .tour.pinned .learn{position:absolute;right:var(--g);top:calc(76px + 4svh);margin:0;z-index:3}
+@media(min-width:731px){
+  .tour.pinned .stage>h2{left:min(65%,100% - 340px)}
+}
 @media(max-width:730px){
   .pinned .stage>h2,.tour.pinned .learn{top:calc(68px + 3svh);font-size:.92rem}
   .pinned .frame{padding-block:20svh 13svh;gap:4svh}
@@ -228,12 +238,12 @@ h1{font-size:clamp(2.55rem,9vw,4rem)}
   .steps button{font-size:clamp(.8rem,3.4vw,1rem);padding:.85em 0 1.2em}
   .steps small{display:block;margin:0 0 .35rem}
   .tour.pinned .stage{background:radial-gradient(ellipse at 45% 35%,#634b3a,#251d18 60%)}
-  .tour.pinned .macro{position:absolute;height:34svh;top:34%;left:50%}
+  .tour.pinned .macro{position:absolute;height:35svh;top:40%;left:50%}
   .tour.pinned .frame{align-items:flex-end;padding-bottom:14svh}
   .tour.pinned .note{width:100%;background:#392f28f5}
   .tour.pinned .pointer{display:none}
-  .tour[data-step="0"] .macro{transform:translate(-50%,-40%) rotate(-12deg) scale(1.35)}
-  .tour[data-step="1"] .macro{transform:translate(-50%,-70%) rotate(9deg) scale(1.32)}
+  .tour[data-step="0"] .macro{transform:translate(-50%,-48%) rotate(-12deg) scale(1.13)}
+  .tour[data-step="1"] .macro{transform:translate(-50%,-54%) rotate(9deg) scale(1.14)}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 

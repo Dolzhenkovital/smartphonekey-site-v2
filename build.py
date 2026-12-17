@@ -1,10 +1,14 @@
 """Rebuild the eight HTML documents from the launch copy. Python 3, no dependencies."""
 from pathlib import Path
+from hashlib import sha256
 import re
 from html import escape
 
 root = Path(__file__).parent
 out = root / 'preview'
+def asset(name):
+    version = sha256((out/name).read_bytes()).hexdigest()[:10]
+    return f'{name}?v={version}'
 raw = (root/'content.md').read_text(encoding='utf-8')
 pages = {}
 slugs = ['index','access-control','smart-spaces','business-solutions','gyms','salons','hotels','partners']
@@ -129,7 +133,7 @@ def home():
     examples=re.split(r'(?<=\.) ',lead)
     story,partner,partnercta=space.split('\n\n')
     return f'''<section class="hero">
-    <div class="scene"><div class="wall"></div><div class="shade"></div>
+    <div class="scene"><div class="wall"></div><div class="wall extension left"></div><div class="wall extension right"></div><div class="shade"></div>
     {word()}
     <svg class="device" role="img" aria-label="{alt['reader']}" viewBox="0 0 1672 941" preserveAspectRatio="none">
     <defs><clipPath id="shape"><path d="M672 204Q671 138 733 132L896 116Q913 114 930 122L976 140Q1007 152 1007 196L1007 764Q1006 830 943 836L746 829Q672 825 672 758Z"/></clipPath></defs>
@@ -176,7 +180,7 @@ for slug,(title,sections) in pages.items():
 <title>{name}</title><meta name="description" content="{desc}"><link rel="icon" href="media/favicon.png">
 <link rel="preload" href="media/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="media/{photos[slug]}.webp" as="image">
-<link rel="stylesheet" href="style.css?v=2"><script src="site.js?v=2" defer></script></head>
+<link rel="stylesheet" href="{asset('style.css')}"><script src="{asset('site.js')}" defer></script></head>
 <body class="{'home' if ishome else 'inside'}"><a class="skip" href="#main">Skip to content</a>
 {header()}<main id="main">{home() if ishome else inner()}</main>{footer()}
 <dialog aria-label="SmartphoneKey film"><button aria-label="Close film">{icon('close')}</button>

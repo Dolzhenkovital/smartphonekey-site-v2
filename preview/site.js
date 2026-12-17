@@ -73,7 +73,7 @@ if (scene) {
         fits = frames.every(frame => {
           const note = frame.querySelector('.note').offsetHeight
           const title = frame.querySelector(':scope > h3')?.offsetHeight || 0
-          if (narrow) return tour ? note < .37*h : note + title < .61*h
+          if (narrow) return tour ? note < .25*h : note + title < .61*h
           return Math.max(note, title) < .61*h
         })
         section.classList.toggle('pinned', fits)
@@ -103,8 +103,12 @@ if (scene) {
     const p = clamp(scrollY / hero.offsetHeight)
     scene.style.transform = 'translateY(' + p * 22 + '%) scale(' + (1 + p * .24) + ')'
     const rect = entrance.getBoundingClientRect()
-    const inset = clamp((rect.top / innerHeight - .06) / .9)
+    const location = rect.top / innerHeight
+    const inset = clamp((location - .38) / .62)
+    const reveal = clamp((.4 - location) / .3)
     entrance.style.clipPath = 'inset(0 ' + inset * 23 + '% round ' + inset * 24 + 'vw)'
+    entrance.style.setProperty('--reveal', reveal)
+    entrance.style.setProperty('--rise', (1 - reveal) * 36 + 'px')
   }
   function schedule() {
     if (!pending) requestAnimationFrame(paint)
@@ -114,6 +118,8 @@ if (scene) {
     sequences.forEach(sequence => sequence.layout())
     scene.style.transform = ''
     entrance.style.clipPath = ''
+    entrance.style.removeProperty('--reveal')
+    entrance.style.removeProperty('--rise')
     paint()
   }
   window.addEventListener('scroll', schedule, {passive: true})
