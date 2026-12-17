@@ -28,6 +28,12 @@ paths={
  'scroll':'M12 2v19m-7-7 7 7 7-7',
  'close':'M5 5l14 14M5 19 19 5',
  'plus':'M5 12h14M12 5v14',
+ 'hotel':'M2 18V8m0 7h20v3M3 11h6v4m0 0V8h9q4 0 4 4v3M2 18v2m20-2v2',
+ 'gym':'M3 9v6m3-9v12m12-12v12m3-9v6M6 12h12',
+ 'salon':'M12 21Q2 20 2 10q10 1 10 11Zm0 0q10-1 10-11-10 1-10 11ZM8 10q1-5 4-8 3 3 4 8',
+ 'scan':'M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M2 12h20',
+ 'offline':'M3 3l18 18M2 8q2-2 4-2m4-1q7-1 12 3M5 12q2-2 5-2m5 0q2 0 4 2M8 16q4-3 8 0m-4 3v1',
+ 'arrow':'M5 19 19 5M5 5h14v14',
 }
 def icon(key):
     return f'<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="{paths[key]}"/></svg>'
@@ -82,9 +88,45 @@ def film():
     return '''<button class="play"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2L18 10 5 18Z" fill="currentColor"/></svg></span>Watch film</button>'''
 def word():
     return '''<svg class="word" viewBox="0 0 1400 190" aria-hidden="true"><text x="-7" y="143" font-size="186" letter-spacing="-12" font-weight="550" fill="currentColor" textLength="1402" lengthAdjust="spacingAndGlyphs">SmartphoneKey</text></svg>'''
+def steps(labels):
+    return '<div class="steps" role="group" aria-label="Choose a scene">'+''.join(
+        f'<button type="button" aria-pressed="{str(i==1).lower()}"><small>0{i}</small>{escape(text)}</button>'
+        for i,text in enumerate(labels,1))+'</div>'
+
+def journeys(title,examples,industry):
+    labels=[]
+    frames=''
+    for key,example,line in zip(['hotels','gyms','salons'],examples,industry.split('\n\n'),strict=True):
+        heading,copy=line[2:].split('**')
+        labels.append(label[key])
+        frames+=f'''<article class="frame">
+        <div class="backdrop">{pic(photos[key])}</div>
+        <h3>{escape(example)}</h3><div class="note">{icon(photos[key])}
+        <p>{escape(copy.strip())}</p>
+        <a href="{key}.html">Explore {escape(heading.rstrip("."))}{icon('arrow')}</a></div></article>'''
+    return f'''<section class="sequence journeys" id="intro"><div class="stage">
+    <h2>{escape(title)}</h2>{frames}{steps(labels)}</div></section>'''
+
+def reader_tour():
+    items=[
+        ('wallet','Wallet keys','Tap to enter','Add a key to Apple Wallet or Google Wallet. Hold your phone or Apple Watch near the reader to open the door.'),
+        ('scan','Intercom','Scan to call','A visitor scans the QR code to start a video call. Answer on your phone and let them in from anywhere.'),
+        ('offline','Offline access','Internet down?','As long as the reader has power, stored keys still work. Changes sync when the connection returns.')]
+    panels=''.join(f'''<article class="frame"><div class="note">{icon(symbol)}
+        <h3>{heading}</h3><p>{body}</p></div></article>''' for symbol,_,heading,body in items)
+    return f'''<section class="sequence tour" id="reader"><div class="stage">
+    <h2>The reader</h2>
+    <div class="macro" aria-hidden="true"><svg viewBox="669 112 342 728">
+    <image href="media/reader.webp" width="1672" height="941" clip-path="url(#shape)"/></svg></div>
+    <div class="pointer" aria-hidden="true"><i></i></div>
+    {panels}
+    <a class="learn" href="access-control.html">Explore access control{icon("arrow")}</a>
+    {steps([item[1] for item in items])}</div></section>'''
+
 def home():
     (title,intro),(title2,industry),(title3,space)=sections
     lead,desc,cta=intro.split('\n\n')
+    examples=re.split(r'(?<=\.) ',lead)
     story,partner,partnercta=space.split('\n\n')
     return f'''<section class="hero">
     <div class="scene"><div class="wall"></div><div class="shade"></div>
@@ -95,11 +137,13 @@ def home():
     <div class="headline"><h1>{title.replace(". ",".<br>")}</h1>{film()}</div>
     <div class="rail"><a href="#intro">{icon("scroll")}Scroll to explore</a>
     <div><span>{icon('wallet')}Wallet keys</span><span>{icon('watch')}Apple Watch</span><span>{icon('card')}NFC cards</span></div></div></section>
-    <section class="intro pad" id="intro"><div class="eyebrow">SmartphoneKey</div>
-    <div><h2>{lead}</h2><p>{desc}</p>{format_text(cta)}</div></section>
-    <section class="business pad"><h2>{title2}</h2>{sectors(industry.split(chr(10)*2))}</section>
-    <section class="split dark"><figure>{pic('lobby')}</figure><div><h2>{title3}</h2><p>{story}</p>
-    <div class="links">{link('access-control')}{link('smart-spaces')}</div></div></section>
+    {journeys(title2,examples[:-1],industry)}
+    <section class="intro pad"><div class="eyebrow">SmartphoneKey</div>
+    <div><h2>{escape(examples[-1])}</h2><p>{desc}</p>{format_text(cta)}</div></section>
+    {reader_tour()}
+    <section class="arrival"><div class="entrance"><figure>{pic('lobby')}</figure>
+    <h2>{title3}</h2><div><p>{story}</p>
+    <div class="links">{link('access-control')}{link('smart-spaces')}</div></div></div></section>
     <section class="pad partner"><div class="eyebrow">{link("partners")}</div><div><h2>{partner.split("**")[-1].strip()}</h2>{format_text(partnercta)}</div></section>'''
 def demo(key):
     options={
@@ -132,7 +176,7 @@ for slug,(title,sections) in pages.items():
 <title>{name}</title><meta name="description" content="{desc}"><link rel="icon" href="media/favicon.png">
 <link rel="preload" href="media/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="media/{photos[slug]}.webp" as="image">
-<link rel="stylesheet" href="style.css"><script src="site.js" defer></script></head>
+<link rel="stylesheet" href="style.css?v=2"><script src="site.js?v=2" defer></script></head>
 <body class="{'home' if ishome else 'inside'}"><a class="skip" href="#main">Skip to content</a>
 {header()}<main id="main">{home() if ishome else inner()}</main>{footer()}
 <dialog aria-label="SmartphoneKey film"><button aria-label="Close film">{icon('close')}</button>

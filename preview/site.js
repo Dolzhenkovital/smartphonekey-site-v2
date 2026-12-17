@@ -36,10 +36,91 @@ document.querySelectorAll('.switch button').forEach(button => {
   })
 })
 const scene = document.querySelector('.scene')
-if (scene && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const pan = () => {
-    if (window.scrollY <= innerHeight) scene.style.transform = 'translateY(' + window.scrollY * 0.2 + 'px)'
+if (scene) {
+  const header = document.querySelector('header')
+  const hero = document.querySelector('.hero')
+  const entrance = document.querySelector('.entrance')
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)')
+  const clamp = n => Math.max(0, Math.min(1, n))
+  const sequences = Array.from(document.querySelectorAll('.sequence'), section => {
+    const frames = Array.from(section.querySelectorAll('.frame'))
+    const buttons = Array.from(section.querySelectorAll('.steps button'))
+    const stage = section.querySelector('.stage')
+    buttons.forEach((button, i) => {
+      button.addEventListener('click', () => {
+        const rect = section.getBoundingClientRect()
+        const offset = (rect.height - stage.offsetHeight) * i / (frames.length - 1)
+        window.scrollTo({top: scrollY + rect.top + offset, behavior: 'smooth'})
+      })
+    })
+    function show(index) {
+      if (section.dataset.step === String(index)) return
+      if (index < 0) delete section.dataset.step
+      else section.dataset.step = index
+      frames.forEach((frame, i) => {
+        frame.inert = index >= 0 && i !== index
+        frame.classList.toggle('active', i === index)
+        buttons[i].setAttribute('aria-pressed', String(i === index))
+      })
+    }
+    function layout() {
+      const narrow = innerWidth <= 730
+      let fits = motion.matches && innerHeight >= (narrow ? 675 : 600) && innerWidth >= 340
+      section.classList.toggle('pinned', fits)
+      if (fits) {
+        const h = stage.offsetHeight
+        const tour = section.classList.contains('tour')
+        fits = frames.every(frame => {
+          const note = frame.querySelector('.note').offsetHeight
+          const title = frame.querySelector(':scope > h3')?.offsetHeight || 0
+          if (narrow) return tour ? note < .37*h : note + title < .61*h
+          return Math.max(note, title) < .61*h
+        })
+        section.classList.toggle('pinned', fits)
+      }
+      if (!fits) show(-1)
+    }
+    function draw() {
+      if (!section.classList.contains('pinned')) return
+      const rect = section.getBoundingClientRect()
+      const height = stage.offsetHeight
+      const progress = clamp(-rect.top / (rect.height - height))
+      show(Math.round(progress * (frames.length - 1)))
+      if (rect.bottom >= 0 && rect.top < innerHeight) {
+        const travel = clamp((height - rect.top) / (rect.height + height))
+        stage.style.setProperty('--zoom', (1.14 - travel * .14).toFixed(4))
+      }
+    }
+    return {layout, draw}
+  })
+  let pending = false
+  function paint() {
+    pending = false
+    header.classList.toggle('scrolled', scrollY > 32)
+    if (!document.body.classList.contains('home')) return
+    sequences.forEach(sequence => sequence.draw())
+    if (!motion.matches) return
+    const p = clamp(scrollY / hero.offsetHeight)
+    scene.style.transform = 'translateY(' + p * 22 + '%) scale(' + (1 + p * .24) + ')'
+    const rect = entrance.getBoundingClientRect()
+    const inset = clamp((rect.top / innerHeight - .06) / .9)
+    entrance.style.clipPath = 'inset(0 ' + inset * 23 + '% round ' + inset * 24 + 'vw)'
   }
-  window.addEventListener('scroll', pan, { passive: true })
-  pan()
+  function schedule() {
+    if (!pending) requestAnimationFrame(paint)
+    pending = true
+  }
+  function resize() {
+    sequences.forEach(sequence => sequence.layout())
+    scene.style.transform = ''
+    entrance.style.clipPath = ''
+    paint()
+  }
+  window.addEventListener('scroll', schedule, {passive: true})
+  window.addEventListener('resize', resize)
+  window.addEventListener('pageshow', resize)
+  window.addEventListener('hashchange', schedule)
+  motion.addEventListener('change', resize)
+  document.fonts.ready.then(resize)
+  resize()
 }

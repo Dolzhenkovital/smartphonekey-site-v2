@@ -40,13 +40,15 @@ for key,(title,sections) in pages.items():
     for ref in check.refs:
         if ref.startswith('#'):assert ref[1:] in check.ids
         elif ref.startswith('https://'):assert ref.startswith('https://www.smartphonekey.com/')
-        else:assert (out/ref).is_file(),ref
+        else:assert (out/ref.split('?')[0]).is_file(),ref
     words=normalized(' '.join(check.words))
     for head,body in sections:
         for line in [head]+body.splitlines():
             line=re.sub(r'\[(.*?)\]\(.*?\)',r'\1',line)
             if key=='index':line=line.replace('**Hotels.**','').replace('**Gyms.**','').replace('**Salons & spas.**','')
-            if normalized(line) not in words:raise ValueError((key,line))
+            pieces=re.split(r'(?<=\.) ',line) if key=='index' else [line]
+            for piece in pieces:
+                if normalized(piece) not in words:raise ValueError((key,piece))
     print(key,len(check.refs),'links and media OK')
     title=re.search(r'<title>(.*?)</title>',doc)[1]
     body=doc.split('<main id="main">')[1].split('</main>')[0]
@@ -83,7 +85,7 @@ html=documents['index']
 html=html.split('<main id="main">')[0]+'<main id="main">'+''.join(bundle)+'</main>'+html.split('</main>')[1]
 html=re.sub(r'href="([\w-]+)\.html"',r'href="#\1"',html)
 html=re.sub(r'<link rel="preload".*?>','',html)
-html=html.replace('<link rel="stylesheet" href="style.css"><script src="site.js" defer></script>','<style>'+css+'</style>')
+html=re.sub(r'<link rel="stylesheet" href="style\.css[^"]*"><script src="site\.js[^"]*" defer></script>',lambda _: '<style>'+css+'</style>',html)
 html=html.replace('</body>','<script>'+js+'</script></body>')
 for f in (out/'media').iterdir():
     file='media/'+f.name
