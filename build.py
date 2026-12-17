@@ -45,8 +45,8 @@ def pic(id,hero=False):
     url=asset('media/'+id+'.webp')
     return f'<img src="{url}" alt="{alt[id]}" loading="{"eager" if hero else "lazy"}">'
 
-def reader():
-    url=asset('media/reader.webp')
+def reader(angle=False):
+    url=asset('media/angle.webp' if angle else 'media/reader.webp')
     return f'<img src="{url}" alt="{alt["reader"]}"><img class="key-light" src="{url}" alt="" aria-hidden="true">'
 def link(key,txt=None):
     active=' aria-current="page"' if key==slug else ''
@@ -126,7 +126,7 @@ def reader_tour():
         <h3>{heading}</h3><p>{body}</p></div></article>''' for symbol,_,heading,body in items)
     return f'''<section class="sequence tour" id="reader"><div class="stage">
     <h2>The reader</h2>
-    <div class="macro" aria-hidden="true">{reader()}</div>
+    <div class="macro" aria-hidden="true">{reader(True)}</div>
     <div class="incoming" aria-hidden="true">
     <small>Video intercom</small><strong>Front entrance</strong>
     <div><span>{icon("close")}</span><span><svg class="icon" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span></div></div>
