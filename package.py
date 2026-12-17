@@ -55,15 +55,18 @@ for key,(title,sections) in pages.items():
     bundle.append(f'<div data-page="{key}" data-title="{title}" hidden>{body}</div>')
 
 css=(out/'style.css').read_text(encoding='utf-8-sig')
+css+='\n'+(out/'experience.css').read_text(encoding='utf-8-sig')
 assert css.count('{')==css.count('}')
 js=(out/'site.js').read_text(encoding='utf-8')
 js=js.replace("document.querySelector('.play')?.addEventListener","document.querySelectorAll('.play').forEach(b => b.addEventListener").replace("})\nmodal.addEventListener('click'","}))\nmodal.addEventListener('click'")
+js+='\n'+(out/'experience.js').read_text(encoding='utf-8')
 js+=r"""
 function route(){
   const id=location.hash.slice(1)
   const selected=document.querySelector('[data-page="'+(Array.from(document.querySelectorAll('[data-page]')).some(x=>x.dataset.page===id)?id:'index')+'"]')
   for(const el of document.querySelectorAll('[data-page]'))el.hidden=el!==selected
   document.body.className=selected.dataset.page==='index'?'home':'inside'
+  document.body.classList.toggle('immersive', Boolean(selected.querySelector('.cinema')))
   document.title=selected.dataset.title
   document.querySelectorAll('nav a').forEach(a=>{
     if(a.hash==='#'+selected.dataset.page)a.setAttribute('aria-current','page')

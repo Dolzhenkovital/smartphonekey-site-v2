@@ -10,6 +10,8 @@ Edit content.md and run `python build.py` with Python 3.10 or later. Keep sectio
 
 ## Media
 
-The logo, favicon and overview film are from the existing SmartphoneKey site. The two detail photographs are frames from the same film. The hero uses a separate wall photograph and a transparent rendering based on photos of the powered reader. The scene shows the key changing from blue to green. The video intercom screen is illustrative. Each business scene uses a separate 2:1 generated interior with a motion pause button. Manrope is included under the SIL Open Font License in preview/media/.
+The logo, favicon, film and film poster are from the existing SmartphoneKey site. The rendered reader is based on photos of the powered unit. Only the key changes from blue to green. Each home page business scene uses a separate 2:1 generated interior with a motion pause button. The partner illustration shows the new retail carton with turquoise print. Its QR graphic is illustrative. Manrope is included under the SIL Open Font License in preview/media/.
+
+The product pages use experience.css and experience.js. Keep each lighting pair (residence/night and daylight/dusk) in register when replacing images. The animated plate overlay is positioned at 71.7% across and 67.5% down the 2:1 garage photo. Motion plays once per demonstration, with replay buttons and a reduced-motion alternative.
 
 The interactive examples illustrate the supplied scenarios and do not operate real equipment or change any customer records.
