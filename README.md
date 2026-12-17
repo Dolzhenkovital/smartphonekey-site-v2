@@ -10,6 +10,6 @@ Edit content.md and run `python build.py` with Python 3.10 or later. Keep sectio
 
 ## Media
 
-The logo, favicon and overview film are from the existing SmartphoneKey site. The two detail photographs are frames from the same film. The main product visualization and architectural interiors are generated illustrations. The QR pattern in the hero is illustrative. Use approved production artwork for a scannable code. Manrope is included under the SIL Open Font License in preview/media/.
+The logo, favicon and overview film are from the existing SmartphoneKey site. The two detail photographs are frames from the same film. The hero uses a separate wall photograph and a transparent rendering based on photos of the powered reader. The scene shows the key changing from blue to green. The video intercom screen is illustrative. Each business scene uses a separate 2:1 generated interior with a motion pause button. Manrope is included under the SIL Open Font License in preview/media/.
 
 The interactive examples illustrate the supplied scenarios and do not operate real equipment or change any customer records.

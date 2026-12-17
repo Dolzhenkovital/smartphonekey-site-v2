@@ -42,7 +42,12 @@ paths={
 def icon(key):
     return f'<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="{paths[key]}"/></svg>'
 def pic(id,hero=False):
-    return f'<img src="media/{id}.webp" alt="{alt[id]}" loading="{"eager" if hero else "lazy"}">'
+    url=asset('media/'+id+'.webp')
+    return f'<img src="{url}" alt="{alt[id]}" loading="{"eager" if hero else "lazy"}">'
+
+def reader():
+    url=asset('media/reader.webp')
+    return f'<img src="{url}" alt="{alt["reader"]}"><img class="key-light" src="{url}" alt="" aria-hidden="true">'
 def link(key,txt=None):
     active=' aria-current="page"' if key==slug else ''
     return f'<a href="{key}.html"{active}>{escape(txt or label[key])}</a>'
@@ -104,12 +109,13 @@ def journeys(title,examples,industry):
         heading,copy=line[2:].split('**')
         labels.append(label[key])
         frames+=f'''<article class="frame">
-        <div class="backdrop">{pic(photos[key])}</div>
+        <div class="backdrop"><div class="panorama {photos[key]}">{pic(photos[key])}<i></i></div></div>
         <h3>{escape(example)}</h3><div class="note">{icon(photos[key])}
         <p>{escape(copy.strip())}</p>
         <a href="{key}.html">Explore {escape(heading.rstrip("."))}{icon('arrow')}</a></div></article>'''
     return f'''<section class="sequence journeys" id="intro"><div class="stage">
-    <h2>{escape(title)}</h2>{frames}{steps(labels)}</div></section>'''
+    <h2>{escape(title)}</h2><button class="motion" aria-label="Pause background motion" hidden></button>
+    {frames}{steps(labels)}</div></section>'''
 
 def reader_tour():
     items=[
@@ -120,8 +126,10 @@ def reader_tour():
         <h3>{heading}</h3><p>{body}</p></div></article>''' for symbol,_,heading,body in items)
     return f'''<section class="sequence tour" id="reader"><div class="stage">
     <h2>The reader</h2>
-    <div class="macro" aria-hidden="true"><svg viewBox="669 112 342 728">
-    <image href="media/reader.webp" width="1672" height="941" clip-path="url(#shape)"/></svg></div>
+    <div class="macro" aria-hidden="true">{reader()}</div>
+    <div class="incoming" aria-hidden="true">
+    <small>Video intercom</small><strong>Front entrance</strong>
+    <div><span>{icon("close")}</span><span><svg class="icon" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span></div></div>
     <div class="pointer" aria-hidden="true"><i></i></div>
     {panels}
     <a class="learn" href="access-control.html">Explore access control{icon("arrow")}</a>
@@ -133,11 +141,9 @@ def home():
     examples=re.split(r'(?<=\.) ',lead)
     story,partner,partnercta=space.split('\n\n')
     return f'''<section class="hero">
-    <div class="scene"><div class="wall"></div><div class="wall extension left"></div><div class="wall extension right"></div><div class="shade"></div>
+    <div class="scene"><div class="shade"></div>
     {word()}
-    <svg class="device" role="img" aria-label="{alt['reader']}" viewBox="0 0 1672 941" preserveAspectRatio="none">
-    <defs><clipPath id="shape"><path d="M672 204Q671 138 733 132L896 116Q913 114 930 122L976 140Q1007 152 1007 196L1007 764Q1006 830 943 836L746 829Q672 825 672 758Z"/></clipPath></defs>
-    <image href="media/reader.webp" width="1672" height="941" clip-path="url(#shape)"/></svg></div>
+    <div class="device">{reader()}</div></div>
     <div class="headline"><h1>{title.replace(". ",".<br>")}</h1>{film()}</div>
     <div class="rail"><a href="#intro">{icon("scroll")}Scroll to explore</a>
     <div><span>{icon('wallet')}Wallet keys</span><span>{icon('watch')}Apple Watch</span><span>{icon('card')}NFC cards</span></div></div></section>
@@ -179,7 +185,7 @@ for slug,(title,sections) in pages.items():
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{name}</title><meta name="description" content="{desc}"><link rel="icon" href="media/favicon.png">
 <link rel="preload" href="media/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="media/{photos[slug]}.webp" as="image">
+<link rel="preload" href="{asset('media/'+photos[slug]+'.webp')}" as="image">
 <link rel="stylesheet" href="{asset('style.css')}"><script src="{asset('site.js')}" defer></script></head>
 <body class="{'home' if ishome else 'inside'}"><a class="skip" href="#main">Skip to content</a>
 {header()}<main id="main">{home() if ishome else inner()}</main>{footer()}

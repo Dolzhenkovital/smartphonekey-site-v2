@@ -22,7 +22,7 @@ class Check(HTMLParser):
         if tag=='h1':self.headings+=1
         for key in ('src','href','poster'):
             if key in a:self.refs.append(a[key])
-        if tag=='img':assert a.get('alt')
+        if tag=='img':assert a.get('alt') or (a.get('alt')=='' and a.get('aria-hidden')=='true')
     def handle_data(self,s):
         self.words.append(s)
 
@@ -92,7 +92,7 @@ for f in (out/'media').iterdir():
     if file not in html:continue
     mime={'.woff2':'font/woff2','.webp':'image/webp','.svg':'image/svg+xml','.mp4':'video/mp4','.png':'image/png'}[f.suffix]
     encoded=base64.b64encode(f.read_bytes()).decode('ascii')
-    html=html.replace(file,'data:'+mime+';base64,'+encoded)
+    html=re.sub(re.escape(file)+r'(?:\?v=[a-f0-9]+)?','data:'+mime+';base64,'+encoded,html)
 assert 'media/' not in html
 check=Check()
 check.feed(html)

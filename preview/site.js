@@ -40,8 +40,37 @@ if (scene) {
   const header = document.querySelector('header')
   const hero = document.querySelector('.hero')
   const entrance = document.querySelector('.entrance')
+  const device = scene.querySelector('.device')
+  const journeys = document.querySelector('.journeys')
+  const pause = journeys.querySelector('.motion')
   const motion = matchMedia('(prefers-reduced-motion: no-preference)')
   const clamp = n => Math.max(0, Math.min(1, n))
+  // Coordinates follow the pool inside the 2:1 photograph, including mobile crops.
+  const pool = journeys.querySelector('.gym i')
+  for (let n = 0; n < 68; n++) {
+    const glint = document.createElement('b')
+    const x = 59 + (n * 17.31 % 40)
+    glint.style.left = x + '%'
+    glint.style.top = 45 + (x - 59) * .17 + (n * 7.13 % (3 + (x - 59) * .57)) + '%'
+    glint.style.setProperty('--time', (1.7 + n % 7 * .28) + 's')
+    glint.style.setProperty('--delay', -n * .37 + 's')
+    pool.append(glint)
+  }
+  let inView = false
+  function playback() {
+    journeys.classList.toggle('still', !inView || document.hidden || journeys.classList.contains('paused'))
+  }
+  pause.hidden = false
+  pause.addEventListener('click', () => {
+    const paused = journeys.classList.toggle('paused')
+    pause.setAttribute('aria-label', paused ? 'Play background motion' : 'Pause background motion')
+    playback()
+  })
+  document.addEventListener('visibilitychange', playback)
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting
+    playback()
+  }).observe(journeys)
   const sequences = Array.from(document.querySelectorAll('.sequence'), section => {
     const frames = Array.from(section.querySelectorAll('.frame'))
     const buttons = Array.from(section.querySelectorAll('.steps button'))
@@ -88,7 +117,7 @@ if (scene) {
       show(Math.round(progress * (frames.length - 1)))
       if (rect.bottom >= 0 && rect.top < innerHeight) {
         const travel = clamp((height - rect.top) / (rect.height + height))
-        stage.style.setProperty('--zoom', (1.14 - travel * .14).toFixed(4))
+        stage.style.setProperty('--zoom', (1.03 - travel * .03).toFixed(4))
       }
     }
     return {layout, draw}
@@ -101,6 +130,7 @@ if (scene) {
     sequences.forEach(sequence => sequence.draw())
     if (!motion.matches) return
     const p = clamp(scrollY / hero.offsetHeight)
+    device.classList.toggle('granted', p > .12)
     scene.style.transform = 'translateY(' + p * 22 + '%) scale(' + (1 + p * .24) + ')'
     const rect = entrance.getBoundingClientRect()
     const location = rect.top / innerHeight
@@ -117,6 +147,7 @@ if (scene) {
   function resize() {
     sequences.forEach(sequence => sequence.layout())
     scene.style.transform = ''
+    device.classList.remove('granted')
     entrance.style.clipPath = ''
     entrance.style.removeProperty('--reveal')
     entrance.style.removeProperty('--rise')
