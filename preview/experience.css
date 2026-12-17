@@ -36,6 +36,10 @@
 .wallet-actions,.mode-picker{gap:2.6vw;margin-top:clamp(1.7rem,3vw,4rem)}
 .wallet-strip,.device-status{grid-column:1/-1;border-top:1px solid #fff5;padding:clamp(20px,3vh,38px) var(--g);background:#21170f47;backdrop-filter:blur(14px)}
 .wallet-strip{gap:3vw;justify-content:space-between}
+.wallet-strip details{border:0}
+.wallet-strip summary{min-height:44px;padding:0}
+.wallet-strip summary:hover{color:#a3f8e6}
+.wallet-strip details p{margin:1rem 0 0}
 .wallet-strip p,.wallet-strip>div{max-width:none;font-size:clamp(.93rem,1.1vw,1.25rem)}
 .wallet-strip>div{gap:.6em;white-space:nowrap;font-weight:620}
 .wallet-strip svg:not(:first-child){margin-left:1.3vw}
@@ -160,6 +164,15 @@
 @keyframes water-drop{0%{transform:translateY(-10px) scale(.95);transform-origin:center;opacity:0}25%{opacity:1}100%{transform:translateY(76px);opacity:0}}
 @keyframes shut-off{from{transform:rotate(0)}}
 
+@media(min-width:961px){
+  .cinema-copy{padding-block:3svh}
+  .cinema .eyebrow{margin-bottom:clamp(1.2rem,2.8svh,3rem)}
+  .cinema h1{font-size:clamp(3.65rem,min(6.45vw,11.8svh),9.4rem)}
+  .cinema-copy p{max-width:44ch;font-size:clamp(1rem,min(1.32vw,2.32svh),1.45rem);margin-top:clamp(1.1rem,2.6svh,2.8rem)}
+  .wallet-actions,.mode-picker{margin-top:clamp(1.3rem,3.5svh,3rem)}
+  .wallet-strip,.device-status{padding-block:clamp(14px,2svh,30px)}
+  .tap-zone{width:min(45vw,66svh)}
+}
 @media(min-width:961px) and (max-width:1200px){
   .light-demo .switch button{font-size:.88rem;padding-inline:.95rem}
   .cinema-copy p{max-width:38ch}
@@ -216,12 +229,12 @@
   .wave{margin-bottom:1.5rem;height:3rem}
   .residence{min-height:100svh;grid-template-rows:auto minmax(55vw,1fr) auto}
   .residence .cinema-copy{max-width:100%}
-  .residence:before{background:linear-gradient(180deg,#190f09ba,#170d08b3 36%,transparent 62%,#150c0844 78%,#130e0bd9)}
-  .city-view img{object-position:71% center}
-  .city-view{top:0;bottom:0}
+  .residence:before{background:linear-gradient(180deg,#241911 15%,#1b110be6 28%,#170e09b8 44%,transparent 65%,#150c0830 78%,#130e0bc2)}
+  .city-view img{object-position:74% center}
+  .city-view{top:15%}
   .mode-picker{margin-top:1.6rem;gap:1rem;font-size:.875rem}
   .mode-picker button{min-width:6.5em;padding:.85em 1.15em}
-  .device-status{grid-template-columns:1fr 1fr;gap:1.15rem .5rem;padding-block:1.35rem}
+  .device-status{grid-row:3;grid-template-columns:1fr 1fr;gap:1.15rem .5rem;padding-block:1.35rem}
   .device-status span{font-size:clamp(.77rem,3.25vw,.94rem)}
   .device-status strong{font-size:1.18rem;line-height:1.3}
   .device-status div{column-gap:.6rem}
@@ -235,6 +248,8 @@
   .water-demo button{margin-top:1.7rem}
 }
 @media(max-width:370px){
+  .cinema h1{font-size:11.8vw}
+  .cinema-copy{padding-top:2rem}
   .mode-picker{flex-wrap:wrap;gap:.55rem}
   .wallet-actions{gap:1.3rem}
   .light-caption{padding-inline:2.5vw}
