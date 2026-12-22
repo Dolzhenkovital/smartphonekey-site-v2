@@ -34,5 +34,5 @@
 }
 @media(max-width:599px), (orientation:landscape) and (max-height:500px) and (max-width:960px){
   .legal aside ol li+li{margin-top:0}
-  .legal aside a{display:block;padding-block:.7rem}
+  .legal aside a,.legal-copy>a{display:block;padding-block:.7rem}
 }
