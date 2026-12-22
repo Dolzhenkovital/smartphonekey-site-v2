@@ -59,6 +59,9 @@
   .cert-jumps{margin-top:1rem;column-gap:1rem}
   .cert-intro h1{font-size:clamp(2.25rem,10.7vw,4rem)}
 }
+@media(max-width:599px), (orientation:landscape) and (max-height:500px) and (max-width:960px){
+  .certifications a:not(.cta){padding-block:.65rem}
+}
 @media(max-width:580px){
   .cert-record{grid-template-columns:minmax(0,1fr);gap:1rem}
   .cert-record h3+p{margin-top:.2rem}

@@ -83,6 +83,9 @@
   .contact-intro p{max-width:48ch}
   .direct-contact{display:flex;flex-wrap:wrap;gap:.75rem 2rem;padding-top:2.5rem}
 }
+@media(max-width:599px), (orientation:landscape) and (max-height:500px) and (max-width:960px){
+  .direct-contact a,.contact-panel summary{min-height:44px}
+}
 @media(max-width:560px){
   .contact-pair{grid-template-columns:minmax(0,1fr)}
   .contact-panel .cta{width:100%}
