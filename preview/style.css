@@ -46,6 +46,7 @@ nav a:after,footer a:not(.brand):after,.links a:after,.eyebrow a:after{content:'
 .device{position:absolute;top:24%;height:min(66%,39vw);left:50%;transform:translateX(-50%);filter:drop-shadow(.3svh .55svh .5svh #291b11a3) drop-shadow(3.4svh 4.2svh .85svh #2a1a0f85)}
 .device,.macro{aspect-ratio:1/2}
 :is(.device,.macro) img{display:block;width:100%;height:100%}
+.device .matter-logo{position:absolute;left:48%;top:74.5%;width:42%;height:auto;transform:translate(-50%,-50%);opacity:.78;pointer-events:none}
 .key-light{position:absolute;inset:0;clip-path:ellipse(7.7% 7.6% at 52.6% 40.8%);filter:hue-rotate(-68deg);opacity:0;transition:opacity .24s}
 .macro .key-light{clip-path:ellipse(7.4% 7.7% at 45.3% 40.4%)}
 @media(hover:hover){.device:hover .key-light{opacity:1}}

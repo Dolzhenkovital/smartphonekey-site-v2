@@ -161,7 +161,7 @@ def home():
     return f'''<section class="hero">
     <div class="scene"><div class="shade"></div>
     {word()}
-    <div class="device">{reader()}</div></div>
+    <div class="device">{reader()}<img class="matter-logo" src="{asset('media/matter.svg')}" alt="Matter"></div></div>
     <div class="headline"><h1>{title.replace(". ",".<br>")}</h1>{film()}</div>
     <div class="rail"><a href="#intro">{icon("scroll")}Scroll to explore</a>
     <div><span>{icon('wallet')}Wallet keys</span><span>{icon('watch')}Apple Watch</span><span>{icon('card')}NFC cards</span></div></div></section>
