@@ -1,0 +1,211 @@
+/* Hallmark · SmartphoneKey launch · Portrait directory with grid and list views. */
+.directory{
+  --resting-photo:grayscale(1) sepia(.24) contrast(.94);
+  --team-gap:clamp(16px,1.75vw,32px);
+}
+.directory{
+  margin-inline:auto;
+  max-width:110rem;
+  padding:clamp(42px,5vw,94px) var(--g) clamp(72px,8vw,144px);
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(38px,4vw,78px) var(--team-gap);
+  align-items:start;
+}
+.team-intro{grid-column:span 2;padding-right:2vw}
+.team-intro h1{font-size:clamp(2.5rem,4.75vw,5.4rem);max-width:16ch;margin:.38em 0;overflow-wrap:break-word}
+.team-intro p{max-width:44ch;text-wrap:pretty}
+.team-views:not([hidden]){
+  display:inline-flex;
+  border:1px solid var(--rule);
+  padding:4px;
+  border-radius:50px;
+  margin-top:clamp(24px,2.3vw,44px);
+}
+.team-views button{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:40px;
+  padding:8px 19px;
+  border-radius:40px;
+  font-size:.95rem;
+  font-weight:620;
+  transition:color .2s,background .2s;
+}
+.team-views .icon{width:18px;height:18px}
+.team-views button:hover{background:var(--stone)}
+.team-views button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.people{display:contents}
+.person{border:0;min-width:0}
+.person summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem .5rem;align-items:start;padding:0}
+.portrait,.profile-photo{display:block;overflow:hidden;background:var(--stone);isolation:isolate}
+.portrait{grid-column:1/-1;grid-row:1;width:100%;aspect-ratio:1.1}
+.portrait img,.profile-photo img{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  object-position:50% 0;
+  transform:scale(1.025);
+  transform-origin:50% 20%;
+}
+.portrait img{filter:var(--resting-photo);transition:filter .45s,transform .65s cubic-bezier(.2,.6,.2,1)}
+.person-caption{display:block}
+.person-name{display:block;font-size:clamp(1.2rem,1.7vw,2rem);font-weight:600;letter-spacing:-.045em}
+.person-role{display:block;margin-top:.35rem;color:var(--ink);font-weight:500;line-height:1.4;font-size:clamp(.9rem,1.09vw,1.16rem)}
+.person-open,.profile button{
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  border:1px solid var(--rule);
+  border-radius:50%;
+  color:var(--ink);
+  font-size:1rem;
+  transition:background .25s,border-color .25s,color .25s;
+}
+.person-open{margin-top:.15rem}
+.person summary:is(:hover,:focus-visible),.person[open] summary{color:var(--accent)}
+.person summary:is(:hover,:focus-visible) img,.person[open] img{filter:none;transform:scale(1.07)}
+.person summary:is(:hover,:focus-visible) .person-open,.person[open] .person-open,.profile button:hover{
+  border-color:var(--accent);
+  color:var(--paper);
+  background:var(--accent);
+}
+.person .biography{padding:1.5rem 0;border-bottom:1px solid var(--rule)}
+.biography p{font-size:clamp(1rem,1.12vw,1.18rem)}
+.biography p+p{margin-top:1rem}
+.profile-links{display:flex;gap:1.4rem;flex-wrap:wrap;margin-top:1.5rem}
+.profile-links a{display:inline-flex;align-items:center;gap:.45rem;border-bottom:1px solid;font-weight:650}
+.profile-links a:hover{color:var(--accent)}
+.profile-links svg{width:1rem}
+
+/* Compact view keeps the same people, in the same reading and tab order. */
+.directory[data-layout=list]{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4vw}
+[data-layout=list] .team-intro{grid-column:1;position:sticky;top:calc(var(--nav) + 3vw);padding:0}
+[data-layout=list] .team-intro h1{font-size:clamp(2.5rem,4.2vw,4.6rem)}
+[data-layout=list] .people{display:block;border-top:1px solid var(--rule)}
+[data-layout=list] .person{border-bottom:1px solid var(--rule)}
+[data-layout=list] summary{display:flex;padding:1.15rem 0;gap:1.5rem;align-items:center;justify-content:start}
+[data-layout=list] .portrait{flex:none;width:clamp(68px,6vw,108px);aspect-ratio:1;border-radius:50%}
+[data-layout=list] .portrait img{height:120%}
+[data-layout=list] .person-open{flex:none;margin:0 0 0 auto}
+
+/* One shared reader for every biography. Navigation stays visible on short screens. */
+.profile{
+  width:min(93%,64rem);
+  max-width:none;
+  max-height:none;
+  overflow:visible;
+  background:var(--paper);
+  color:var(--ink);
+}
+.profile::backdrop{background:color-mix(in srgb,var(--ink) 76%,transparent);backdrop-filter:blur(8px)}
+.profile-body{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);height:min(80svh,35rem,51vw)}
+.profile-photo{position:relative}
+.profile-photo img{position:absolute;inset:0;height:120%}
+.profile-copy{min-height:0;display:flex;flex-direction:column;padding:clamp(1.4rem,3vw,3.5rem);padding-top:1.3rem}
+.profile-close{align-self:end;margin-bottom:.7rem}
+.profile button{flex:none}
+.profile-info{overflow:auto;overscroll-behavior:contain;padding:6px;margin:-6px;min-height:0}
+.profile h2{font-size:clamp(2.1rem,3.4vw,3.2rem);overflow-wrap:break-word}
+.profile-role{color:var(--accent);font-weight:650;margin:.55rem 0 1.5rem;font-size:1.07rem}
+.profile-controls{display:flex;flex:none;align-items:center;gap:clamp(8px,1.2vw,16px);padding-top:1.5rem;margin-top:auto}
+.profile-controls span{font-size:.95rem;font-weight:600;font-variant-numeric:tabular-nums;min-width:6ch;text-align:center}
+@media(max-width:1060px){
+  .directory{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .team-intro h1{font-size:5.4vw}
+  .directory[data-layout=list]{grid-template-columns:minmax(0,1fr)}
+  [data-layout=list] .team-intro{position:static}
+  [data-layout=list] .team-intro h1{font-size:5.4vw}
+}
+@media(max-width:760px){
+  .directory{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2rem}
+  .team-intro,[data-layout=list] .team-intro{grid-column:1/-1;padding:0}
+  .team-intro h1,[data-layout=list] .team-intro h1{font-size:clamp(2.05rem,9.2vw,3.8rem);margin:.5em 0}
+  .person summary{grid-template-columns:minmax(0,1fr);row-gap:.8rem}
+  .person-name{font-size:clamp(1.1rem,4.4vw,1.5rem);overflow-wrap:anywhere}
+  .person-role{font-size:.875rem}
+  .person-open{width:32px;height:32px;grid-area:1/1;place-self:end;margin:8px;z-index:1;background:var(--paper)}
+  .person-open .icon{width:18px;height:18px}
+  [data-layout=list] summary{gap:.85rem}
+  [data-layout=list] .portrait{width:56px}
+  [data-layout=list] .person-open{align-self:center}
+}
+@media(max-width:760px),(max-width:950px) and (orientation:portrait){
+  .profile{width:min(93%,max(19rem,45svh),30rem)}
+  .profile-body{display:flex;flex-direction:column;height:min(92svh,52rem)}
+  .profile-photo{height:clamp(14rem,35svh,22rem);flex:none}
+  .profile-photo img{object-position:50% 16%}
+  .profile-copy{padding:1.5rem;flex:1}
+  .profile .profile-close{position:absolute;top:12px;right:12px;background:var(--paper);color:var(--ink)}
+  .profile h2{font-size:1.85rem}
+  .profile-role{margin:.4rem 0 1rem;font-size:1rem}
+  .profile-controls{padding-top:1rem;justify-content:space-between}
+}
+@media(max-height:550px){
+  .profile{width:min(94%,46rem)}
+  .profile-body{display:grid;grid-template-columns:minmax(0,min(41%,78svh)) minmax(0,1fr);height:92svh}
+  .profile-copy{padding:1.2rem;height:100%}
+  .profile-close{position:absolute;top:12px;right:12px}
+  .profile h2{font-size:1.7rem;padding-right:48px}
+  .profile-role{margin-bottom:1rem}
+  .profile-photo{height:100%}
+  .profile-controls{padding-top:.6rem}
+}
+@media(max-height:550px) and (max-width:640px){
+  .profile-body{display:block}
+  .profile-photo{display:none}
+}
+@media(max-width:450px){
+  .directory{column-gap:12px}
+  .person-name{font-size:1.05rem}
+}
+
+/* The profile action stays with the previous/next controls on short screens. */
+.profile-full{margin-right:auto}
+.profile-full a,.member-back{
+  display:inline-flex;
+  align-items:center;
+  gap:.6rem;
+  min-height:42px;
+  color:var(--accent);
+  font-weight:650;
+  text-decoration:underline;
+  text-underline-offset:.3em;
+}
+.profile-full a:hover,.member-back:hover{color:var(--ink)}
+@media(max-width:380px),(max-height:550px) and (max-width:830px){
+  .profile-controls{gap:6px}
+  .profile-controls span{font-size:.85rem;min-width:5ch}
+  .profile-full{font-size:.9rem}
+}
+
+/* Standalone profiles use the same portraits and names as the directory. */
+.member{
+  display:grid;
+  grid-template-columns:minmax(0,4fr) minmax(0,7fr);
+  grid-template-rows:auto auto 1fr;
+  gap:clamp(22px,2vw,36px) clamp(36px,5.5vw,96px);
+  max-width:94rem;
+  padding:clamp(20px,3vw,52px) var(--g) clamp(64px,7vw,116px);
+  margin:auto;
+  align-items:start;
+}
+.member-back{grid-column:1/-1;justify-self:start;text-decoration:none}
+.member-back:hover{text-decoration:underline}
+.member-photo{grid-row:2/4;display:block;background:var(--stone);width:100%;height:auto}
+.member-intro h1{font-size:clamp(2.45rem,4.45vw,4.75rem);overflow-wrap:anywhere}
+.member-intro p{color:var(--accent);font-weight:650;margin-top:.75rem}
+.member-text{border-top:1px solid var(--rule);padding-top:clamp(20px,2vw,36px)}
+.member-text p{line-height:1.65;max-width:65ch;font-size:clamp(1.05rem,1.3vw,1.28rem)}
+.member-text p+p{margin-top:1.1em}
+.member-text .profile-links{margin-top:2rem}
+@media(max-width:760px){
+  .member{max-width:40rem;grid-template-columns:minmax(0,1fr);gap:1.25rem}
+  .member-intro{grid-row:2}
+  .member-photo{grid-row:3;aspect-ratio:1.22;object-fit:cover;object-position:50% 12%;max-height:24rem}
+  .member-text{border:0;padding:0}
+}

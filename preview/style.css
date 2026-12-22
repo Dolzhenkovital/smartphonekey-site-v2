@@ -1,10 +1,10 @@
 @font-face{font-family:Manrope;src:url(media/manrope-latin-wght-normal.woff2) format('woff2');font-weight:200 800;font-display:swap}
 *{box-sizing:border-box}
-:root{--paper:#f9f6f0;--ink:#211e1a;--rule:#27201b35;--g:3vw;--nav:clamp(76px,6vw,104px);scroll-behavior:smooth}
+:root{--paper:#f9f6f0;--ink:#211e1a;--rule:#27201b35;--accent:#097366;--focus:#098273;--stone:#eae5dd;--g:3vw;--nav:clamp(76px,6vw,104px);scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:500 1rem/1.5 Manrope,Arial,sans-serif;letter-spacing:-.02em}
 a,button{color:inherit;text-decoration:none;cursor:pointer}
 button{padding:0;border:0;background:none;font:inherit;letter-spacing:inherit}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #00b29b;outline-offset:5px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:5px}
 .skip{position:fixed;z-index:12;top:-100px;background:white;padding:1em}.skip:focus{top:0}
 h1,h2,h3,p,figure,ul{margin:0}
 h1,h2,h3{font-weight:540;line-height:1.04;letter-spacing:-.058em;text-wrap:balance}
@@ -37,7 +37,7 @@ nav a:after,footer a:not(.brand):after,.links a:after,.eyebrow a:after{content:'
 .contact{padding:4px 4px 4px 21px;gap:22px}
 .contact span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:var(--ink);background:var(--paper)}
 .cta{display:inline-block;font-size:1rem;font-weight:620;padding:16px 26px;margin-top:2rem;line-height:1.35}
-.cta:hover,.contact:hover,.switch button[aria-pressed=true]{background:#097366;color:white}
+.cta:hover,.contact:hover,.switch button[aria-pressed=true]{background:var(--accent);color:white}
 .burger{display:none}
 /* Keep the product at its native aspect ratio. Only the bare wall fills the viewport. */
 .hero{height:100svh;min-height:605px;position:relative;isolation:isolate;overflow:hidden;overflow:clip;background:#826751;color:var(--paper)}
@@ -68,9 +68,9 @@ nav a:after,footer a:not(.brand):after,.links a:after,.eyebrow a:after{content:'
 .intro,.partner,.article,.demo{display:grid;grid-template-columns:1fr 2.35fr;gap:6vw}
 .intro h2,.partner h2{font-size:clamp(2.1rem,3.7vw,5rem);text-wrap:pretty}
 .eyebrow{font-size:1rem;display:flex;align-items:center;gap:10px;align-self:start;font-weight:650}
-.eyebrow:before{content:'';background:#098273;width:10px;height:10px;border-radius:100%}
+.eyebrow:before{content:'';background:var(--focus);width:10px;height:10px;border-radius:100%}
 .intro p,.split p,.article p:not(:first-child){margin-top:1.6rem}
-.business{background:#eae5dd}
+.business{background:var(--stone)}
 .business h2{max-width:16em;margin-bottom:5vw}
 .sectors{display:grid;grid-template-columns:repeat(3,1fr);gap:1.75vw}
 .sector{display:flex;flex-direction:column;align-items:start}
@@ -97,7 +97,7 @@ footer small{font-size:.875rem;opacity:.78}footer .brand{margin-bottom:1rem}
 .opening .play:hover span{background:var(--ink);color:white}
 .article,.demo{grid-template-columns:1fr 1.1fr;border-top:1px solid var(--rule)}
 .article h2,.demo h2{font-size:clamp(2rem,3.4vw,4.6rem);max-width:16em}
-.article:last-child{background:#eae5dd}
+.article:last-child{background:var(--stone)}
 .article p:has(.cta){margin-top:0}
 details{border-bottom:1px solid var(--rule)}
 details p,.split details p{margin:0 0 1.6rem}
@@ -112,9 +112,11 @@ th,td{border-bottom:1px solid var(--rule);padding:.85em .5em .85em 0}td:first-ch
 output{font-size:clamp(1.75rem,2.9vw,4rem);letter-spacing:-.045em}
 .switch{margin-top:1.3rem;gap:8px;flex-wrap:wrap}
 .switch button{border:1px solid #fff7;padding:.7rem 1.2rem;border-radius:40px;font-size:.95rem}
-dialog{position:fixed;border:none;width:min(92vw,1200px);padding:0;background:#101010;color:white;overflow:visible}
-dialog::backdrop{background:#100d0af0}dialog video{width:100%;max-height:80svh;display:block}
-dialog button{position:absolute;right:0;bottom:100%;padding:12px}dialog svg{display:block}html:has(dialog[open]){overflow:hidden}
+dialog{position:fixed;border:none;padding:0}
+dialog::backdrop{background:#100d0af0}dialog svg{display:block}html:has(dialog[open]){overflow:hidden}
+.film{width:min(92vw,1200px);background:#101010;color:white;overflow:visible}
+.film video{width:100%;max-height:80svh;display:block}
+.film button{position:absolute;right:0;bottom:100%;padding:12px}
 @media(min-aspect-ratio:17/10) and (min-width:961px){
   .word{height:min(11.5vw,24svh)}
 }
@@ -148,11 +150,11 @@ footer{grid-template-columns:1fr 1fr;gap:45px}
 .play{font-size:.875rem;gap:6px}.hero .play{flex-direction:column}.play span{width:44px}
 .rail{height:max(50px,7svh)}.rail div span{display:none}.rail div span:first-child{display:flex}
 .shade{background:linear-gradient(#24180e88,transparent 39%,#21170f22 60%,#160d06ae)}
-.sectors,footer{grid-template-columns:1fr;gap:44px}
+.sectors{grid-template-columns:1fr;gap:44px}
 .sector figure{aspect-ratio:1.22}
 .sector h3{margin:.75em 0 .4em}.sector p{margin-bottom:1rem}
 .business h2{margin-bottom:2rem}
-footer{padding:60px var(--g)}
+footer{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 16px;padding:48px var(--g);font-size:clamp(.9rem,4vw,1rem)}
 .switch button{padding:.65rem 1rem}
 h1{font-size:clamp(2.55rem,9vw,4rem)}
 .links{gap:1.3rem}.opening>div{padding-top:42px}

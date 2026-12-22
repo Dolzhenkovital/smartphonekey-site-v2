@@ -1,0 +1,89 @@
+/* Hallmark · SmartphoneKey launch · Contact and appointment options */
+.enquiry{
+  --shade:rgb(28 18 10 / 74%);
+  --error:#992f23;
+  --line:rgb(33 30 26 / 48%);
+  display:grid;
+  grid-template-columns:minmax(0, .95fr) minmax(0, 1.05fr);
+  min-height:calc(100svh - var(--nav));
+}
+.contact-intro{
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  flex-direction:column;
+  align-items:start;
+  padding:clamp(52px,5vw,110px) var(--g);
+  background:var(--ink);
+  color:var(--paper);
+}
+.contact-intro figure,.contact-intro figure:after{position:absolute;inset:0}
+.contact-intro figure{z-index:-1}
+.contact-intro figure:after{
+  content:"";
+  background:linear-gradient(170deg,var(--shade),rgb(28 18 10 / 62%) 42%,transparent 68%,var(--shade)),
+             linear-gradient(90deg,rgb(28 18 10 / 48%),transparent);
+}
+.contact-intro .eyebrow:before{background:#67dfcd}
+.contact-intro h1{font-size:clamp(3rem,5.4vw,6.5rem);max-width:10ch;margin:.42em 0}
+.contact-intro p{max-width:36ch;text-wrap:pretty}
+.direct-contact{display:grid;gap:1rem;margin-top:auto;padding-top:6rem}
+.direct-contact a{
+  display:flex;
+  width:fit-content;
+  align-items:center;
+  gap:.6em;
+  font-size:clamp(1rem,1.32vw,1.4rem);
+  font-weight:620;
+  border-bottom:1px solid;
+  padding:.3em 0;
+}
+.direct-contact a:focus-visible{outline-color:var(--paper)}
+.direct-contact .icon{width:1em;height:1em;transition:transform .25s}
+.direct-contact a:hover .icon{transform:translate(3px,-3px)}
+.contact-panel{align-self:center;width:100%;max-width:55rem;padding:clamp(42px,4vw,84px) clamp(28px,5vw,100px)}
+.contact-panel h2{font-size:clamp(2rem,3vw,3.8rem);margin-bottom:.9em}
+.contact-panel form{display:grid;gap:1.2rem}
+.contact-panel form h2{margin-bottom:.16em}
+.contact-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem 2rem}
+.contact-panel label{font-weight:650;font-size:.95rem}
+.contact-panel label span,.contact-panel .contact-privacy,.draft-hint{font-weight:500;font-size:.89rem}
+.contact-panel :is(input:not([type=checkbox]),select,textarea){
+  display:block;
+  border:0;
+  border-bottom:1px solid var(--line);
+  border-radius:0;
+  color:var(--ink);
+  background:transparent;
+  width:100%;
+  font:500 1rem/1.45 Manrope,Arial,sans-serif;
+  padding:.65rem 0;
+  margin-top:.2rem;
+  min-height:44px;
+}
+.contact-panel textarea{resize:vertical}
+.contact-panel select{cursor:pointer}
+.contact-panel :is(input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.contact-panel a{text-decoration:underline;text-underline-offset:3px}
+.contact-panel a:hover{color:var(--accent)}
+.contact-panel .cta{margin-top:0;justify-self:start}
+.contact-panel .cta:disabled{opacity:.65;cursor:wait}
+.contact-panel details{border:0}
+.contact-panel summary{padding:.25rem 0;font-size:1rem;justify-content:start}
+.contact-panel details label{display:flex;align-items:start;gap:.75rem;margin:.85rem 0}
+.contact-panel input[type=checkbox]{flex:none;accent-color:var(--accent);width:18px;height:18px;margin:3px 0}
+.contact-panel [role=alert]{color:var(--error);font-size:1rem}
+.contact-panel [role=alert]:empty{display:none}
+.contact-panel .spk-hp{position:absolute;left:-10000px;max-width:1px}
+.contact-panel [hidden]{display:none}
+@media(max-width:960px){
+  .enquiry{grid-template-columns:minmax(0,1fr)}
+  .contact-intro,.contact-panel{padding:42px var(--g)}
+  .contact-intro h1{max-width:none;font-size:clamp(2.5rem,8.5vw,4.6rem)}
+  .contact-intro p{max-width:48ch}
+  .direct-contact{display:flex;flex-wrap:wrap;gap:.75rem 2rem;padding-top:2.5rem}
+}
+@media(max-width:560px){
+  .contact-pair{grid-template-columns:minmax(0,1fr)}
+  .contact-panel .cta{width:100%}
+}

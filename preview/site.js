@@ -2,7 +2,11 @@ const menu = document.querySelector('.burger')
 const more = document.querySelector('.dropdown button')
 const toggle = (button, value) => button.setAttribute('aria-expanded', String(value))
 for (const trigger of [menu, more]) {
-  trigger.addEventListener('click', () => toggle(trigger, trigger.getAttribute('aria-expanded') !== 'true'))
+  trigger.addEventListener('click', event => {
+    const open = trigger.getAttribute('aria-expanded') !== 'true'
+    toggle(trigger, open)
+    if (trigger === menu && open && event.detail === 0) document.querySelector('#menu a').focus()
+  })
   document.addEventListener('click', e => {
     if (!e.target.closest(trigger === menu ? 'header' : '.dropdown')) toggle(trigger, false)
   })
@@ -16,12 +20,12 @@ for (const trigger of [menu, more]) {
     }
   })
 }
-const modal = document.querySelector('dialog')
+const modal = document.querySelector('.film')
 const video = modal.querySelector('video')
-document.querySelector('.play')?.addEventListener('click', () => {
+document.querySelectorAll('.play').forEach(button => button.addEventListener('click', () => {
   modal.showModal()
   video.play().catch(() => { /* Native controls are available for manual play. */ })
-})
+}))
 modal.addEventListener('click', e => {
   if (e.target !== video) modal.close()
 })

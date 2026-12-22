@@ -1,4 +1,4 @@
-"""Rebuild the eight HTML documents from the launch copy. Python 3, no dependencies."""
+"""Rebuild the HTML documents from the launch copy. Python 3, no dependencies."""
 from pathlib import Path
 from hashlib import sha256
 import re
@@ -11,7 +11,7 @@ def asset(name):
     return f'{name}?v={version}'
 raw = (root/'content.md').read_text(encoding='utf-8')
 pages = {}
-slugs = ['index','access-control','smart-spaces','business-solutions','gyms','salons','hotels','partners']
+slugs = ['index','access-control','smart-spaces','business-solutions','gyms','salons','hotels','partners','team','contact']
 for slug, part in zip(slugs, re.split(r'^## ',raw,flags=re.M)[1:], strict=True):
     title,*parts = part.strip().removesuffix('---').strip().split('### ')
     sections=[]
@@ -19,14 +19,20 @@ for slug, part in zip(slugs, re.split(r'^## ',raw,flags=re.M)[1:], strict=True):
         heading,body=part.strip().split('\n',1)
         sections.append((heading,body.strip()))
     pages[slug]=(title.strip(),sections)
-names=['Home','Access Control','Smart Spaces','Business Solutions','Gyms','Salons & Spas','Hotels','For Partners']
-label=dict(zip(slugs,names))
-photos=dict(zip(slugs,['reader','reader','residence','hotel','gym','salon','hotel','kit']))
+label={slug: title for slug,(title,_) in pages.items()}
+label.update(gyms='Gyms',hotels='Hotels',certifications='Certifications')
+articles={}
+for file in sorted((root/'articles').glob('*.html')):
+    meta,article=file.read_text(encoding='utf-8').strip().split('\n\n',1)
+    articles[file.stem]=(meta,article)
+    pages[file.stem]=(file.stem,[])
+photos={'index':'reader','access-control':'reader','smart-spaces':'residence',
+        'business-solutions':'hotel','gyms':'gym','salons':'salon','hotels':'hotel','partners':'kit','contact':'lobby'}
 alt={'reader':'Black SmartphoneKey reader on a sunlit wall','kit':'SmartphoneKey reader retail box with turquoise printing and a Scan to call illustration','hotel':'Guest walking to a hotel room','lobby':'Illuminated residential lobby at dusk','gym':'Sunlit fitness studio','salon':'Chair in a private salon',
      'residence':'Living room overlooking the Toronto skyline','night':'Living room with the lights off',
      'garage':'A car with plate SPK 204 at a garage entrance','visitor':'Visitor at the front entrance',
      'daylight':'Afternoon sunlight in the lobby','dusk':'The lobby after sunset'}
-contact='https://www.smartphonekey.com/contact'
+contact='contact.html'
 paths={
  'chat':'M20 11a8 8 0 0 1-8 8H5l1-3a8 8 0 1 1 14-5Z M9 10h6m-6 3h4',
  'wallet':'M4 7V5a2 2 0 0 1 2-2h12v4M4 7h15a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6m18 6h-5a2 2 0 0 0 0 4h5',
@@ -35,6 +41,10 @@ paths={
  'scroll':'M12 2v19m-7-7 7 7 7-7',
  'close':'M5 5l14 14M5 19 19 5',
  'plus':'M5 12h14M12 5v14',
+ 'grid':'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ 'list':'M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12',
+ 'prev':'M20 12H4m7-7-7 7 7 7',
+ 'next':'M4 12h16m-7-7 7 7-7 7',
  'hotel':'M2 18V8m0 7h20v3M3 11h6v4m0 0V8h9q4 0 4 4v3M2 18v2m20-2v2',
  'gym':'M3 9v6m3-9v12m12-12v12m3-9v6M6 12h12',
  'salon':'M12 21Q2 20 2 10q10 1 10 11Zm0 0q10-1 10-11-10 1-10 11ZM8 10q1-5 4-8 3 3 4 8',
@@ -99,11 +109,12 @@ def header():
     <a class="contact" href="{contact}">Talk to us<span>{icon('chat')}</span></a>
     <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Toggle menu"><i></i><i></i></button></header>'''
 def footer():
-    return f'''<footer><div>{brand()}<a href="{contact}">Contact us</a></div>
-    <div>{link('access-control')}{link('smart-spaces')}{link('partners')}</div>
+    return f'''<footer><div>{brand()}{link('team')}{link('contact')}</div>
+    <div>{link('access-control')}{link('smart-spaces')}{link('partners')}
+    <a href="https://www.smartphonekey.com/guide-for-usage-and-installation">Guides</a></div>
     <div>{link('business-solutions')}{link('hotels')}{link('gyms')}{link('salons')}</div>
-    <div><a href="https://www.smartphonekey.com/privacy-policy">Privacy policy</a>
-    <a href="https://www.smartphonekey.com/terms-of-service">Terms of service</a><small>© 2026 SmartphoneKey</small></div></footer>'''
+    <div>{link('certifications')}{link('privacy-policy','Privacy policy')}
+    {link('terms-of-service','Terms of service')}<small>© 2026 SmartphoneKey</small></div></footer>'''
 def sectors(lines):
     result='<div class="sectors">'
     for k,line in zip(['hotels','gyms','salons'],lines,strict=True):
@@ -284,9 +295,88 @@ def spaces():
     <div class="story-copy"><h2>{escape(leak)}</h2>{blocks(body)}</div></section>
     {voice_section(voice,setup)}'''
 
+def profile(name,body,index):
+    role,*paragraphs=body.split('\n\n')
+    portrait=asset('media/'+name.lower().replace(' ','-')+'.webp')
+    loading='eager' if index<2 else 'lazy'
+    bio=[]
+    links=[]
+    for paragraph in paragraphs:
+        match=re.fullmatch(r'\[([^\]]+)\]\((https://[^)]+)\)',paragraph)
+        if match:
+            links.append(f'<a href="{escape(match[2])}" rel="noreferrer">{escape(match[1])}{icon("arrow")}</a>')
+        else:
+            bio.append(f'<p>{escape(paragraph)}</p>')
+    member='team-'+name.lower().replace(' ','-')
+    if member not in articles:raise ValueError(f'Missing full biography for {name}')
+    links.append(f'<a class="full-biography" href="{member}.html">Full biography</a>')
+    bio.append(f'<div class="profile-links">{"".join(links)}</div>')
+    return f'''<details class="person">
+    <summary><span class="portrait"><img src="{portrait}" width="720" height="778" loading="{loading}" alt="" aria-hidden="true"></span>
+    <span class="person-caption"><span class="person-name">{escape(name)}</span>
+    <span class="person-role">{escape(role)}</span></span>
+    <span class="person-open">{icon("plus")}</span></summary>
+    <div class="biography">{"".join(bio)}</div></details>'''
+
+def team():
+    (heading,lead),*members=sections
+    people=''.join(profile(name,body,i) for i,(name,body) in enumerate(members))
+    return f'''<section class="directory">
+    <div class="team-intro"><div class="eyebrow">{escape(title)}</div>
+    <h1>{escape(heading)}</h1>{blocks(lead)}
+    <div class="team-views" role="group" aria-label="Profile layout" hidden>
+    <button type="button" data-view="grid" aria-pressed="true">{icon("grid")}Grid</button>
+    <button type="button" data-view="list" aria-pressed="false">{icon("list")}List</button>
+    </div></div>
+    <div class="people">{people}</div></section>
+    <dialog class="profile" aria-labelledby="profile-name">
+    <div class="profile-body">
+    <div class="profile-photo"></div>
+    <div class="profile-copy">
+    <button type="button" class="profile-close" aria-label="Close profile" autofocus>{icon("close")}</button>
+    <div class="profile-info" aria-live="polite" aria-atomic="true">
+    <h2 id="profile-name"></h2><p class="profile-role"></p><div class="biography"></div></div>
+    <div class="profile-controls">
+    <div class="profile-full"></div>
+    <button type="button" data-move="-1" aria-label="Previous profile">{icon("prev")}</button>
+    <span></span>
+    <button type="button" data-move="1" aria-label="Next profile">{icon("next")}</button>
+    </div></div></div></dialog>'''
+
+def contact_page():
+    (heading,lead),(form_title,topics)=sections
+    options=''.join(f'<option>{escape(topic[2:])}</option>' for topic in topics.splitlines())
+    return f'''<section class="enquiry">
+    <div class="contact-intro"><figure>{pic("lobby",True)}</figure>
+    <div class="eyebrow">{escape(title)}</div><h1>{escape(heading)}</h1>
+    <p>{escape(lead)}</p>
+    <div class="direct-contact">
+    <a href="mailto:info@smartphonekey.com">info@smartphonekey.com{icon("arrow")}</a>
+    <a href="https://www.smartphonekey.com/contact">Use our online contact form{icon("arrow")}</a>
+    <a href="https://cal.com/smartphonekey/30min">Book a 30-minute call{icon("arrow")}</a>
+    </div></div>
+    <div class="contact-panel">
+    <form id="contact-form" action="mailto:info@smartphonekey.com" method="post" enctype="text/plain">
+    <h2>{escape(form_title)}</h2>
+    <label>What can we help with?
+    <select name="topic" required><option value="">Choose a topic</option>{options}</select></label>
+    <div class="contact-pair">
+    <label>Full name<input name="name" autocomplete="name" minlength="2" maxlength="120" required></label>
+    <label>Email<input type="email" name="email" autocomplete="email" maxlength="254" required></label></div>
+    <div class="contact-pair">
+    <label>Phone <span>(optional)</span><input type="tel" name="phone" autocomplete="tel" maxlength="40"></label>
+    <label>Location <span>(optional)</span><input name="location" autocomplete="address-level2" maxlength="100"></label></div>
+    <label>Message<textarea name="message" rows="3" maxlength="4000" required></textarea></label>
+    <p class="contact-privacy">We’ll use these details to respond to your message. <a href="privacy-policy.html">Privacy policy</a></p>
+    <button class="cta" type="submit">Open email draft</button>
+    <p class="draft-hint">Send the draft from your email app.</p>
+    </form></div></section>'''
+
 def inner():
+    if slug=='contact':return contact_page()
     if slug=='access-control':return access()
     if slug=='smart-spaces':return spaces()
+    if slug=='team':return team()
     h,body=sections[0]
     extra=''
     if slug=='business-solutions':
@@ -304,17 +394,29 @@ for slug,(title,sections) in pages.items():
     immersive=slug in ('access-control','smart-spaces')
     resources=f'<link rel="stylesheet" href="{asset("experience.css")}">' if immersive or slug=='partners' else ''
     if immersive:resources+=f'<script src="{asset("experience.js")}" defer></script>'
-    name='SmartphoneKey | Smart access control and building automation' if ishome else escape(title)+' | SmartphoneKey'
-    desc=escape(sections[0][1].split('\n\n')[0].replace('**',''))
+    if slug=='team':
+        resources=f'<link rel="stylesheet" href="{asset("team.css")}"><script src="{asset("team.js")}" defer></script>'
+    if slug=='contact':
+        resources=f'<link rel="stylesheet" href="{asset("contact.css")}">'
+    preload=f'<link rel="preload" href="{asset("media/"+photos[slug]+".webp")}" as="image">' if slug in photos else ''
+    if slug in articles:
+        meta,body=articles[slug]
+        sheet='team.css' if slug.startswith('team-') else 'certifications.css' if slug=='certifications' else 'legal.css'
+        resources=f'<link rel="stylesheet" href="{asset(sheet)}">'
+        body=re.sub(r'(src|href)="(media/[^"]+)"',lambda m:f'{m[1]}="{asset(m[2])}"',body)
+    else:
+        name='SmartphoneKey | Smart access control and building automation' if ishome else escape(title)+' | SmartphoneKey'
+        desc=escape(sections[0][1].split('\n\n')[0].replace('**',''))
+        meta=f'<title>{name}</title><meta name="description" content="{desc}">'
+        body=home() if ishome else inner()
     doc=f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{name}</title><meta name="description" content="{desc}"><link rel="icon" href="media/favicon.png">
-<link rel="preload" href="media/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{asset('media/'+photos[slug]+'.webp')}" as="image">
+{meta}<link rel="icon" href="media/favicon.png">
+{preload}
 <link rel="stylesheet" href="{asset('style.css')}"><script src="{asset('site.js')}" defer></script>{resources}</head>
 <body class="{'home' if ishome else 'inside immersive' if immersive else 'inside'}"><a class="skip" href="#main">Skip to content</a>
-{header()}<main id="main">{home() if ishome else inner()}</main>{footer()}
-<dialog aria-label="SmartphoneKey film"><button aria-label="Close film">{icon('close')}</button>
+{header()}<main id="main">{body}</main>{footer()}
+<dialog class="film" aria-label="SmartphoneKey film"><button aria-label="Close film">{icon('close')}</button>
 <video controls playsinline preload="none" poster="media/tap.webp" src="media/film.mp4"></video></dialog>
 </body></html>'''
     (out/(slug+'.html')).write_text(doc,encoding='utf-8')

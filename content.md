@@ -8,7 +8,7 @@ A guest adds breakfast. A gym member adds the pool. A salon client moves an appo
 
 SmartphoneKey brings access control, building automation and business management together. You set who gets in, which doors open and when. Your customers tap a phone or watch.
 
-[Talk to us about your business](https://www.smartphonekey.com/contact)
+[Talk to us about your business](contact.html)
 
 ### Turnkey solutions for your business
 
@@ -24,7 +24,7 @@ Drive up and the garage opens automatically when the camera recognizes an author
 
 **For partners.** Bring your clients a complete solution, from the reader at the door to the software their staff use every day.
 
-[Discuss a partner project](https://www.smartphonekey.com/contact)
+[Discuss a partner project](contact.html)
 
 ---
 
@@ -66,7 +66,7 @@ The access log shows the key used, the door, the time, denied attempts and wheth
 
 Ask the admin portal’s voice assistant, “Show me activity at the main entrance after 6 p.m. yesterday.” Or say, “Send Alex a guest key for the office for one day.”
 
-[Discuss access for your property](https://www.smartphonekey.com/contact)
+[Discuss access for your property](contact.html)
 
 ---
 
@@ -96,7 +96,7 @@ A sensor detects water. The connected valve shuts off the supply and your manage
 
 Say, “Turn on the entrance lights at 6:30 p.m. every weekday.” The assistant creates the routine and reports whether the hub accepted it. Combine schedules, device states and sensor readings in the portal for more detailed control.
 
-[Explore automation for your property](https://www.smartphonekey.com/contact)
+[Explore automation for your property](contact.html)
 
 ---
 
@@ -120,7 +120,7 @@ Send confirmations and updates by email, SMS or Telegram. Customers get the time
 
 Tell us what a customer books, where they need to go and what changes when they reschedule. Our team helps you map those steps to your doors, staff roles and daily operations.
 
-[Talk to us about your business](https://www.smartphonekey.com/contact)
+[Talk to us about your business](contact.html)
 
 ---
 
@@ -152,7 +152,7 @@ A member steps out for a water bottle and comes back. Choose how long a visit la
 
 A camera counts people passing through the door or turnstile. When two people enter on one unlock, staff can review the event. Entry and exit counts help managers estimate occupancy, staff peak hours and schedule cleaning.
 
-[See SmartphoneKey Gym in action](https://www.smartphonekey.com/contact)
+[See SmartphoneKey Gym in action](contact.html)
 
 ---
 
@@ -184,7 +184,7 @@ The AI scheduler suggests the times that preserve a full hour first. Clients can
 
 **At the door without a key?** Visitors reach the team through the QR intercom.
 
-[See how it works in your salon](https://www.smartphonekey.com/contact)
+[See how it works in your salon](contact.html)
 
 ---
 
@@ -212,7 +212,7 @@ For example, tomorrow’s bookings include 60 breakfasts. On similar mornings, 4
 
 Housekeeping and maintenance staff get access to assigned rooms for the duration of each task. Managers see the assignment, the entry event and the completion status separately. With 20 minutes to check-in, they can see which rooms still need attention.
 
-[Discuss your property with us](https://www.smartphonekey.com/contact)
+[Discuss your property with us](contact.html)
 
 ---
 
@@ -223,6 +223,8 @@ Housekeeping and maintenance staff get access to assigned rooms for the duration
 An apartment manager asks for a new intercom. Show a visitor making a QR video call, a resident answering on their phone and a contractor receiving a one-day key. Then take the conversation to the garage and show how an authorized car gets in.
 
 A gym owner has a different question. “When a member adds the pool, do we need to issue another card?” Change the plan and show the member using the same Wallet key.
+
+[Log in to the Admin Panel](https://www.smartphonekey.com/adminpanel)
 
 ### Bring SmartphoneKey into your business
 
@@ -238,4 +240,132 @@ A gym owner has a different question. “When a member adds the pool, do we need
 
 Who arrives first? Which doors do they use? What changes when a booking moves or a shift ends? Our team works with you to choose the equipment, software and access rules for the project.
 
-[Talk to our partner team](https://www.smartphonekey.com/contact)
+[Talk to our partner team](contact.html)
+
+---
+
+## Our Teams
+
+### The people behind SmartphoneKey
+
+We design the reader at your door and build the software that puts a key on your phone.
+
+### Vadym Sydorenko
+
+Founder & CEO
+
+Vadym started out connecting student dorms to the internet and went on to lead one of Ukraine’s largest internet providers. He later co-founded OMO Systems to build connected devices for internet providers.
+
+He founded SmartphoneKey to make it easier for people to manage access to their buildings.
+
+[LinkedIn profile](https://www.linkedin.com/in/vadym-sydorenko-0029001a0/)
+
+### Alex Sydorenko
+
+Chief Artificial Intelligence Officer
+
+Alex works on the software architecture behind SmartphoneKey, including how the platform handles more devices and users as customers add sites.
+
+His background includes more than two decades in software development, from writing Java applications to leading engineering projects at Luxoft and EPAM Systems.
+
+[LinkedIn profile](https://www.linkedin.com/in/sydorenkoalex/)
+
+### Denys Merkulov
+
+CTO
+
+Denys oversees the development of SmartphoneKey hardware from product design through manufacturing and delivery. His work spans engineering, production and quality assurance.
+
+Before SmartphoneKey, he set up and improved production facilities in China and Ukraine.
+
+[LinkedIn profile](https://www.linkedin.com/in/denys-merkulov-347a1119/)
+
+### Lana Ostapenko
+
+Financial and Legal Director
+
+Lana leads finance and legal affairs at SmartphoneKey. She helps the team assess how business decisions will affect the company’s finances and legal obligations.
+
+Her work draws on experience in financial management, compliance and corporate governance.
+
+[LinkedIn profile](https://www.linkedin.com/in/svitlana-ostapenko-17b3a732a/)
+
+### Vitalii Dolzhenko
+
+Product Owner
+
+Vitalii works on how SmartphoneKey connects AI services with its network of physical devices. He brings a background in IT project management and practical experience building AI tools.
+
+His previous projects include automating customer records, helping support teams respond to customers and creating tools for content production.
+
+[LinkedIn profile](https://www.linkedin.com/in/vitaliydolzhenko/)
+
+### Oleksii Andrieiev
+
+Architect of Embedded and Cloud Solutions
+
+Oleksii designs the firmware, communication interfaces and cloud services that connect SmartphoneKey readers to the platform. His work supports digital keys and the exchange of information between devices and software.
+
+He previously worked at Oracle and JFrog on software delivery and infrastructure automation.
+
+[LinkedIn profile](https://www.linkedin.com/in/oleksii-andrieiev-699301129/)
+
+### Serhii Vynnyk
+
+Head of Global Partnerships
+
+Serhii builds SmartphoneKey’s international distributor network. He selects local partners and works with them to introduce SmartphoneKey to customers in new markets.
+
+He has started three businesses, led a law firm and worked in crisis management. He draws on that experience to identify risks and negotiate distribution agreements.
+
+### Kate Vasylenko
+
+Advisor, CEO of 42DM
+
+Kate advises SmartphoneKey on reaching business customers and entering new markets. She founded 42DM in 2015 to help technology companies plan and run their marketing.
+
+She also mentors startups on finding a market for their products and growing beyond their home countries.
+
+[LinkedIn profile](https://www.linkedin.com/in/vasylenko/)
+
+[42DM](https://42dm.net/)
+
+### Ioannis Mavridis
+
+Advisor, CEO of Cablenet
+
+Ioannis brings the perspective of a telecommunications operator to SmartphoneKey. As CEO of Cablenet in Cyprus, he has worked on expanding network infrastructure and improving service for customers.
+
+His experience spans more than two decades in telecommunications, including business planning and expansion into new markets.
+
+[LinkedIn profile](https://www.linkedin.com/in/ioannis-mavridis-070b5b23)
+
+[Cablenet](https://cablenet.com.cy/)
+
+### Kostiantyn Dolzhenko
+
+Advisor, CEO of Inalan
+
+Kostiantyn advises SmartphoneKey on the telecommunications industry. As CEO of Inalan in Greece, he has led projects to extend broadband networks and bring high-speed internet to more customers.
+
+His background combines the practical work of building networks with planning how to expand service into new areas.
+
+[Inalan](https://inalan.gr/)
+
+---
+
+## Contact us
+
+### How can we help?
+
+Tell us about the doors you manage, a project you’re planning or a question about your SmartphoneKey system.
+
+### Send us a message
+
+- Project planning
+- Product compatibility
+- Integration
+- Partnership
+- Technical support
+- Product walkthrough
+- Other
